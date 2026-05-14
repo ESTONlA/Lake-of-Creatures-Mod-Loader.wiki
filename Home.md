@@ -17,6 +17,36 @@
   ```
   Each mod can patch or extend the game using the LOCLM modding system.
 
+
+ ## Requirements
+
+  To use LOCLM, you need:
+
+  - Windows 10 or Windows 11
+  - A Steam copy of **Lake of Creatures**
+  - The game installed locally through Steam
+  - The latest LOCLM release
+  - Permission to copy files into the game folder
+
+  LOCLM is built for the Windows version of Lake of Creatures. Linux, Steam Deck, macOS, and native Proton setups are
+  not officially supported right now.
+
+  ## .NET Runtime
+
+  If Windows says the loader needs a .NET runtime, install:
+
+  ```text
+  .NET Desktop Runtime 10.0
+  Windows x64
+ ```
+
+  Official Microsoft download page:
+
+  https://dotnet.microsoft.com/en-us/download/dotnet/10.0
+
+  Do not install the .NET SDK unless you are developing or building LOCLM yourself. Players only need the Desktop
+  Runtime if Windows asks for it.
+
   ## Quick Links
 
   - [Installation](Installation)
