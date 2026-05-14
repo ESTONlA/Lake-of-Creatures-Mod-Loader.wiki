@@ -73,7 +73,7 @@
   If LOCLM blocks a mod:
   1. Check where you downloaded the mod from.
   2. Check if the mod author explains why it triggers the security scan.
-  3. Ask the mod author or the LOCLM Discord if you are unsure.
+  3. Ask the mod author or the Lake of Creatures Discord if you are unsure.
   4. Only allowlist it if you trust the mod.
 
   If you do not trust the mod, delete it from:
