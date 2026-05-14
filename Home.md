@@ -20,7 +20,7 @@
   ## Quick Links
 
   - [Installation](Installation)
-  - Installing Mods (Installing-Mods)
+  - [Installing Mods](Installing-Mods)
   - Creating Mods (Creating-Mods)
   - Mod Template (Mod-Template)
   - Troubleshooting (Troubleshooting)
@@ -32,8 +32,7 @@
    [Installation](Installation)
 
   Then read:
-
-  Installing Mods (Installing-Mods)
+  [Installing Mods](Installing-Mods)
 
   ## For Mod Developers
 
