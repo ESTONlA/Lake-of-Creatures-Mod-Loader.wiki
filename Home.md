@@ -22,9 +22,10 @@
   - [Installation](Installation)
   - [Installing Mods](Installing-Mods)
   - [Creating Mods](Creating-Mods)
+  - [Security Scan](Security-Scan)
   - [Troubleshooting](Troubleshooting)
   - [FAQ](FAQ)
-
+-
   ## For Players
 
   If you only want to use mods, start here:
