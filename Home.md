@@ -23,7 +23,7 @@
   - [Installing Mods](Installing-Mods)
   - [Creating Mods](Creating-Mods)
   - [Troubleshooting](Troubleshooting)
-  - FAQ (FAQ)
+  - [FAQ](FAQ)
 
   ## For Players
 
