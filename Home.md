@@ -37,7 +37,7 @@
 
   If you want to create your own mods, start here:
 
-  Creating Mods (Creating-Mods)
+  - [Creating Mods](Creating-Mods)
 
   The mod template is available in the GitHub repository:
 
