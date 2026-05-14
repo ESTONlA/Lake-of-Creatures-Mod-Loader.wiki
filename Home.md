@@ -20,9 +20,9 @@
   ## Quick Links
 
   - [Installation](Installation)
+  - [Security Scan](Security-Scan)
   - [Installing Mods](Installing-Mods)
   - [Creating Mods](Creating-Mods)
-  - [Security Scan](Security-Scan)
   - [Troubleshooting](Troubleshooting)
   - [FAQ](FAQ)
 -
