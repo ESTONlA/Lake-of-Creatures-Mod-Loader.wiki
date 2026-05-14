@@ -21,7 +21,7 @@
 
   - [Installation](Installation)
   - [Installing Mods](Installing-Mods)
-  - [Creating Mods](Creating Mods)
+  - [Creating Mods](Creating-Mods)
   - Mod Template (Mod-Template)
   - Troubleshooting (Troubleshooting)
   - FAQ (FAQ)
