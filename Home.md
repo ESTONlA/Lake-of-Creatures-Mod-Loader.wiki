@@ -19,7 +19,7 @@
 
   ## Quick Links
 
-  - Installation (Installation)
+  - [Installation](Installation)
   - Installing Mods (Installing-Mods)
   - Creating Mods (Creating-Mods)
   - Mod Template (Mod-Template)
@@ -29,8 +29,7 @@
   ## For Players
 
   If you only want to use mods, start here:
-
-  Installation (Installation)
+   [Installation](Installation)
 
   Then read:
 
