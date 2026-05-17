@@ -1,93 +1,110 @@
 # Installing Mods
-  This page explains how to install mods for **LOCLM**.
 
-  ## Mod Folder
-  LOCLM loads mods from:
-  ```text
-  Lake of Creatures/loclm/mods/
-  ```
+LOCLM loads mods from:
 
-  Each mod should usually have its own folder inside mods.
-  Example:
-  ```
-  Lake of Creatures/
-  ├─ LakeOfCreatures.exe
-  ├─ data.win
-  ├─ version.dll
-  └─ loclm/
-     └─ mods/
-        └─ ExampleMod/
-           ├─ ExampleMod.dll
-           ├─ Other Files
-           └─ modinfo.json
-  ```
+```text
+Lake of Creatures/loclm/mods/
+```
 
+Each mod should usually be installed as its own folder.
 
-  ## Installing A Mod
-  To install a mod:
-  1. Download the mod.
-  2. Extract it if it is inside a .zip, .rar, or .7z.
-  3. Open your game folder.
-  4. Open loclm/mods/.
-  5. Place the mod folder inside mods.
-  6. Launch the game normally.
+## Correct Mod Layout
 
-  ## Correct Mod Structure
-  A mod folder should usually contain:
-  ```
-  ModName/
-  ├─ ModName.dll
-  ├─ Other files
-  └─ modinfo.json
-  ```
+Example:
 
-  The .dll file should usually have the same name as the mod folder.
-  Example:
-  loclm/mods/TestMod/TestMod.dll
-  loclm/mods/TestMod/modinfo.json
+```text
+Lake of Creatures/
+\-- loclm/
+    \-- mods/
+        \-- MyCoolMod/
+            +-- MyCoolMod.dll
+            +-- modinfo.json
+            +-- assets/
+            \-- other dependency files...
+```
 
-  ## Incorrect Structure
-  This will usually not work:
-  loclm/mods/TestMod.dll
+The folder name and main DLL name should match:
 
-  This may also not work if the actual mod files are nested too deep:
-  loclm/mods/TestMod/TestMod/TestMod.dll
+```text
+MyCoolMod/MyCoolMod.dll
+```
 
-  If a mod does not load, check that the .dll is directly inside the mod’s folder.
+Do not copy only the DLL unless the mod author specifically says that is enough.
 
-  ## After Adding Or Removing Mods
-  LOCLM generates a cache file:
-  ```
- LOCLM_CACHE_data.win
-  ```
+## Installing A Mod
 
-  If a mod does not appear to load correctly, delete LOCLM_CACHE_data.win from the game folder and launch the game
-  again.
+1. Download the mod.
+2. Extract the mod if it is a `.zip`.
+3. Put the full mod folder inside `loclm/mods/`.
+4. Launch the game normally through Steam.
 
-  ## Mod Conflicts
-  Mods can conflict with each other.
-  This can happen when two mods edit the same game code, object, script, or resource.
-  If the game crashes or behaves strangely:
-  1. Remove all mods.
-  2. Add one mod back.
-  3. Launch the game.
-  4. Repeat until you find the mod causing the issue.
+## Disabling A Mod
 
-  ## Removing A Mod
-  To remove a mod, delete its folder from:
-  ```text
-  loclm/mods/
-  ```
+You can disable a mod in several ways.
 
-  Then delete:
-  ```text
-  LOCLM_CACHE_data.win
-  ```
-  Launch the game again.
+Move it to:
 
-  ## Notes
+```text
+Lake of Creatures/loclm/disabled_mods/
+```
 
-  - Do not put mods next to LakeOfCreatures.exe.
-  - Do not replace data.win.
-  - Keep each mod in its own folder.
-  - If a mod includes install instructions, follow those first.
+Or add this to its `modinfo.json`:
+
+```json
+{
+  "enabled": false
+}
+```
+
+Or create a marker file inside the mod folder:
+
+```text
+.disabled
+```
+
+## Mod Load Order
+
+LOCLM uses mod metadata to decide load order.
+
+Important fields:
+
+- `priority`
+- `dependencies`
+- `optionalDependencies`
+- `loadAfter`
+- `loadBefore`
+
+Lower priority values load earlier unless dependency rules change the order.
+
+## Mod Conflicts
+
+Mods can conflict if they edit the same code, sprite, sound, object, room, button index, menu ID, or global variable.
+
+LOCLM writes conflict information to:
+
+```text
+Lake of Creatures/loclm/Logs/mod_conflicts.json
+```
+
+Possible conflicts also appear in the in-game LOCLM menu.
+
+Soft conflicts may be harmless if the mods are designed to work together.
+
+## Blocked Mods
+
+LOCLM may block a mod if the security scan finds suspicious behavior.
+
+Blocked mod reports are written to:
+
+```text
+Lake of Creatures/loclm/Logs/security_report.json
+Lake of Creatures/loclm/Logs/blocked_mods.json
+```
+
+Blocked mod marker files are written to:
+
+```text
+Lake of Creatures/loclm/quarantine/
+```
+
+Security warnings can be false positives, but they are not always false. Only allowlist a mod hash if you trust the mod author and understand the risk.
