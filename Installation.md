@@ -1,72 +1,109 @@
- # Installation
+# Installation
 
-  This page explains how to install **LOCLM**, the Lake of Creatures Mod Loader.
+This page explains how to install LOCLM into Lake of Creatures.
 
-  ## Requirements
-  Before installing LOCLM, make sure you have:
-  - A working Steam install of **Lake of Creatures**
-  - The latest LOCLM release from GitHub
+## Before You Start
 
-  ## Download LOCLM
-  Download the latest LOCLM release.
-  
-  GitHub:
-  https://github.com/ESTONlA/Lake-of-Creatures-Mod-Loader/releases
+You need:
 
-  ## Find Your Game Folder
-  Open your Lake of Creatures install folder.
-  For Steam, the default location is usually:
-  ```text
-  C:\Program Files (x86)\Steam\steamapps\common\Lake of Creatures
-  ```
+- Windows 10 or Windows 11.
+- Steam version of Lake of Creatures.
+- Latest LOCLM release.
+- Permission to copy files into the game folder.
+- .NET Desktop Runtime 10.0 x64 if Windows asks for it.
 
-  The folder should contain:
-  LakeOfCreatures.exe
-  data.win
-  Other files
+## Find The Game Folder
 
-  ## Install The Loader
-  Copy these into the Lake of Creatures game folder:
-  version.dll
-  loclm
+In Steam:
 
-  After installing, your game folder should look similar to this:
-  Lake of Creatures/
-  ├─ LakeOfCreatures.exe
-  ├─ data.win
-  ├─ Other files
-  ├─ version.dll
-  └─ loclm
+1. Right-click **Lake of Creatures**.
+2. Open **Manage**.
+3. Click **Browse local files**.
 
-  Do not replace or delete your original data.win.
+The folder should contain:
 
-  ## Launch The Game
-  Start the game normally through Steam or by running:
-  LakeOfCreatures.exe
+```text
+LakeOfCreatures.exe
+data.win
+```
 
-  If LOCLM is installed correctly, the loader console will open first. LOCLM will then generate:
-  LOCLM_CACHE_data.win
-  After that, the game will launch using the generated cache file.
+## Install LOCLM
 
-  ## Updating LOCLM
-  To update LOCLM:
-  1. Delete the old version.dll.
-  2. Delete the old loclm folder.
-  3. Copy in the new version.dll.
-  4. Copy in the new loclm folder.
-  5. Delete LOCLM_CACHE_data.win if it exists.
-  6. Launch the game again.
+Copy these into the same folder as `LakeOfCreatures.exe`:
 
-  ## Uninstalling LOCLM
-  To uninstall LOCLM, remove these from the game folder:
-  version.dll
-  loclm
-  LOCLM_CACHE_data.win
+```text
+version.dll
+loclm/
+```
 
-  Your original data.win should remain untouched.
+Expected layout:
 
-  ## Important Notes
-  - LOCLM uses version.dll as a proxy loader.
-  - The original data.win is not modified.
-  - LOCLM_CACHE_data.win is safe to delete.
-  - If something breaks after updating, delete LOCLM_CACHE_data.win and relaunch the game.# 
+```text
+Lake of Creatures/
++-- LakeOfCreatures.exe
++-- data.win
++-- version.dll
+\-- loclm/
+    +-- loclm-csharp.exe
+    +-- loclm-csharp.dll
+    +-- mods/
+    +-- Logs/
+    +-- disabled_mods/
+    \-- quarantine/
+```
+
+Do not put `version.dll` inside `loclm/`.
+
+Do not put `loclm/` somewhere outside the game folder.
+
+## First Launch
+
+Launch the game normally through Steam.
+
+On first launch, LOCLM should:
+
+1. Open its loader console.
+2. Read the original `data.win`.
+3. Create `LOCLM_CACHE_data.win`.
+4. Relaunch the game using the cache file.
+
+The original `data.win` is not edited.
+
+## After Installing
+
+Mods go here:
+
+```text
+Lake of Creatures/loclm/mods/
+```
+
+Support logs go here:
+
+```text
+Lake of Creatures/loclm/Logs/
+```
+
+If something breaks, zip the whole `Logs` folder when asking for help.
+
+## Updating LOCLM
+
+To update LOCLM:
+
+1. Close the game.
+2. Replace `version.dll`.
+3. Replace the `loclm/` loader files from the new release.
+4. Keep your `loclm/mods/` folder if you want to keep installed mods.
+5. Launch the game again.
+
+LOCLM will automatically regenerate the cache when the loader version, mods, config files, or original game files change.
+
+## Uninstalling LOCLM
+
+To uninstall:
+
+1. Close the game.
+2. Delete `version.dll`.
+3. Delete the `loclm/` folder.
+4. Delete `LOCLM_CACHE_data.win` if it exists.
+
+Do not delete `data.win`.
