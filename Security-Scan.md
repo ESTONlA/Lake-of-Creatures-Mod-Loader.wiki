@@ -1,115 +1,90 @@
- # Security Scan
-  LOCLM includes a basic security scan system for mods.
-  This is **not a real antivirus**. It is a safety scanner that looks for suspicious code patterns before a mod is
-  loaded. It can help catch obviously risky behavior, but it cannot guarantee that every unsafe mod will be detected.
+# Security Scan
 
-  ## What It Does
-  Before LOCLM loads a mod, it scans the mod folder for suspicious patterns.
-  If LOCLM finds something suspicious, the mod is blocked and will not be loaded.
+LOCLM includes a basic security scan for mod DLLs.
 
-  LOCLM may block mods that try to use things like:
-  - External process launching
-  - Shell commands
-  - Native Windows API calls
-  - Network clients or sockets
-  - File deletion or file overwrite calls
-  - Windows registry access
-  - Runtime code loading
+The goal is not to replace antivirus software. The goal is to catch obviously risky mod behavior before LOCLM loads the mod.
 
-  ## Blocked Mods
+## What Happens
 
-  If a mod is blocked, LOCLM will:
-  - Skip loading that mod
-  - Continue loading the game
-  - Show a warning in the loader console
-  - Show an in game warning on the main menu
+When LOCLM loads mods, it:
 
-  The warning means LOCLM found something suspicious before the mod was loaded.
+1. Finds the mod DLL.
+2. Calculates the mod hash.
+3. Scans the DLL for suspicious behavior.
+4. Blocks the mod if the scan finds risky behavior.
+5. Writes a report to `loclm/Logs/security_report.json`.
+6. Shows a warning in the loader and in-game menu.
 
-  ## False Positives
-  Security scan warnings can be false positives.
-  A false positive means the mod was blocked even though it may not actually be harmful.
-  However, a warning is **not always false**. Do not ignore it blindly.
-  Only trust mods from authors or sources you actually trust.
+## Important Warning
 
-  ## Security Allowlist
-  LOCLM supports a security allowlist for trusted false positives.
+A security warning can be a false positive.
 
-  The allowlist file is here:
-  ```text
-  Lake of Creatures/loclm/security_allowlist.json
+But it is not always false.
+
+Do not allowlist a mod just because you want it to load. Only allowlist a hash if you trust the mod author, understand what the mod is doing, and accept the risk.
+
+## Reports
+
+Security reports are written to:
+
+```text
+Lake of Creatures/loclm/Logs/security_report.json
+Lake of Creatures/loclm/Logs/blocked_mods.json
 ```
-  Default file:
+
+Blocked mod marker files are written to:
+
+```text
+Lake of Creatures/loclm/quarantine/
+```
+
+## Allowlist
+
+The allowlist file is:
+
+```text
+Lake of Creatures/loclm/security_allowlist.json
+```
+
+Example:
+
 ```json
-  {
-    "allowedModHashes": []
-  }
-```
-  If a mod is blocked, LOCLM prints an allowlist hash in the loader console.
-
-  Example:
-```
-  [WARN] Allowlist hash for review only: 427C411A8286B26C5BF26FC2AD5E34DDCA8868C4784883391394FF85393DBF9F
-```
-  To allow that exact mod build, add the hash to security_allowlist.json:
-```json
-  {
-    "allowedModHashes": [
-      "427C411A8286B26C5BF26FC2AD5E34DDCA8868C4784883391394FF85393DBF9F"
-    ]
-  }
-```
-  Then launch the game again.
-
-  ## Important Allowlist Notes
-  Only add a hash if you understand and trust the mod.
-  Do not allowlist random blocked mods just because you want them to load.
-
-  The hash is based on the mod files. If the mod updates or changes, the hash may change too. That is intentional.
-  If the hash changes after a mod update, review the mod again before allowlisting the new hash.
-
-  ## For Players
-
-  If LOCLM blocks a mod:
-  1. Check where you downloaded the mod from.
-  2. Check if the mod author explains why it triggers the security scan.
-  3. Ask the mod author or the Lake of Creatures Discord if you are unsure.
-  4. Only allowlist it if you trust the mod.
-
-  If you do not trust the mod, delete it from:
-```
-  Lake of Creatures/loclm/mods/
+{
+  "allowedModHashes": [
+    "PUT_TRUSTED_MOD_SHA256_HASH_HERE"
+  ]
+}
 ```
 
-  ## For Mod Developers
-  If your mod gets blocked, check if your code uses suspicious APIs.
+Only add hashes for mods you trust.
 
-  Common causes include:
+## Finding A Mod Hash
 
-  - System.Diagnostics.Process
-  - Process.Start
-  - cmd.exe
-  - powershell
-  - DllImport
-  - System.Net.Http
-  - HttpClient
-  - File.Delete
-  - Directory.Delete
-  - Assembly.Load
-  - Convert.FromBase64String
+LOCLM prints the hash while loading:
 
-  If your mod has a valid reason to use one of these, explain it clearly on your mod page.
-  Players should not have to guess why your mod needs suspicious APIs.
+```text
+[INFO] "Example Mod" Hash "ABC123..."
+```
 
-  ## What LOCLM Does Not Do
+The hash also appears in:
 
-  LOCLM does not guarantee that a mod is safe.
-  LOCLM does not replace common sense.
-  LOCLM does not upload mods anywhere.
-  LOCLM does not scan your whole computer.
-  LOCLM only scans installed mod files before loading them.
+```text
+loclm/Logs/security_report.json
+loclm/Logs/mod_status.json
+```
 
-  ## Recommended Rule
+## Best Practice For Players
 
-  If you are unsure, do not allowlist the mod.
+- Download mods from trusted sources.
+- Do not run random DLLs from unknown people.
+- Keep mods in their own folder.
+- If LOCLM blocks a mod, remove it unless you know exactly why it was blocked.
+- If unsure, send `loclm/Logs/security_report.json` to the mod author.
 
+## Best Practice For Mod Developers
+
+- Avoid suspicious APIs unless absolutely necessary.
+- Do not download or execute external programs.
+- Do not modify files outside the mod/game folder without clear user consent.
+- Keep your source code public if possible.
+- Explain why your mod needs any risky behavior.
