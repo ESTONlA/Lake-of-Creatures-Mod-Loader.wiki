@@ -1,86 +1,145 @@
- # LOCLM Wiki
+# LOCLM Wiki
 
-  Welcome to the official wiki for **LOCLM**, the Lake of Creatures Mod Loader.
+Welcome to the official wiki for **LOCLM**, the Lake of Creatures Mod Loader.
 
-  LOCLM is a community made mod loader for **Lake of Creatures**. It lets players load mods from a dedicated folder
-  without manually editing the original game files.
+LOCLM is a community-made mod loader for **Lake of Creatures**. It lets players load mods from a dedicated folder without manually editing the original game files.
 
-  ## What LOCLM Does
+## Quick Links
 
-  LOCLM works by launching the game with a generated cache version of `data.win`. Your original `data.win` is left
-  untouched.
+- [[Installation]]
+- [[Installing Mods|Installing-Mods]]
+- [[Creating Mods|Creating-Mods]]
+- [[Mod Template|Mod-Template]]
+- [[Security Scan|Security-Scan]]
+- [[Logs and Diagnostics|Logs-and-Diagnostics]]
+- [[How LOCLM Works|How-LOCLM-Works]]
+- [[Troubleshooting]]
+- [[FAQ]]
 
-  Mods are loaded from:
+## Requirements
 
-  ```text
-  Lake of Creatures/loclm/mods/
-  ```
-  Each mod can patch or extend the game using the LOCLM modding system.
+To use LOCLM, you need:
 
+- Windows 10 or Windows 11.
+- A Steam copy of **Lake of Creatures**.
+- The game installed locally through Steam.
+- The latest LOCLM release.
+- Permission to copy files into the game folder.
+- Microsoft **.NET Desktop Runtime 10.0 x64** if Windows asks for a runtime.
+- Microsoft Visual C++ Redistributable if Windows reports missing native runtime files.
 
- ## Requirements
+LOCLM is built for the Windows version of Lake of Creatures. Linux, Steam Deck, macOS, and native Proton setups are not officially supported right now.
 
-  To use LOCLM, you need:
+## .NET Runtime
 
-  - Windows 10 or Windows 11
-  - A Steam copy of **Lake of Creatures**
-  - The game installed locally through Steam
-  - The latest LOCLM release
-  - Permission to copy files into the game folder
+Players usually only need the runtime if Windows asks for it.
 
-  LOCLM is built for the Windows version of Lake of Creatures. Linux, Steam Deck, macOS, and native Proton setups are
-  not officially supported right now.
+Install:
 
-  ## .NET Runtime
+```text
+.NET Desktop Runtime 10.0
+Windows x64
+```
 
-  If Windows says the loader needs a .NET runtime, install:
+Official Microsoft download page:
 
-  ```text
-  .NET Desktop Runtime 10.0
-  Windows x64
- ```
+```text
+https://dotnet.microsoft.com/en-us/download/dotnet/10.0
+```
 
-  Official Microsoft download page:
+Do not install the .NET SDK unless you are developing or building LOCLM yourself.
 
-  https://dotnet.microsoft.com/en-us/download/dotnet/10.0
+## What LOCLM Does
 
-  Do not install the .NET SDK unless you are developing or building LOCLM yourself. Players only need the Desktop
-  Runtime if Windows asks for it.
+LOCLM works by launching the game with a generated cache version of `data.win`.
 
-  ## Quick Links
+The original file stays untouched:
 
-  - [Installation](Installation)
-  - [Security Scan](Security-Scan)
-  - [Installing Mods](Installing-Mods)
-  - [Creating Mods](Creating-Mods)
-  - [Troubleshooting](Troubleshooting)
-  - [FAQ](FAQ)
--
-  ## For Players
+```text
+Lake of Creatures/data.win
+```
 
-  If you only want to use mods, start here:
-   [Installation](Installation)
+LOCLM creates and uses:
 
-  Then read:
-  [Installing Mods](Installing-Mods)
+```text
+Lake of Creatures/LOCLM_CACHE_data.win
+```
 
-  ## For Mod Developers
+Mods are loaded from:
 
-  If you want to create your own mods, start here:
+```text
+Lake of Creatures/loclm/mods/
+```
 
-  - [Creating Mods](Creating-Mods)
+Each mod can patch or extend the game before the cache file is written.
 
-  The mod template is available in the GitHub repository:
+For a more technical explanation, read [[How LOCLM Works|How-LOCLM-Works]].
 
-  https://github.com/ESTONlA/Lake-of-Creatures-Mod-Loader
+## Important Folders
 
-  ## Important Notes
+```text
+Lake of Creatures/
++-- LakeOfCreatures.exe
++-- data.win
++-- version.dll
++-- LOCLM_CACHE_data.win
+\-- loclm/
+    +-- loclm-csharp.exe
+    +-- mods/
+    +-- disabled_mods/
+    +-- quarantine/
+    \-- Logs/
+```
 
-  - LOCLM is an unofficial community project.
-  - Always keep your original data.win unchanged.
-  - If something breaks after updating mods or the loader, delete LOCLM_CACHE_data.win and launch again.
-  - Mods can conflict if they edit the same game code or resources.
+## Support Logs
 
-  ## Credits
-  Created and maintained by Estonia.
-  Made by the community, for the community.
+All support files are written to:
+
+```text
+Lake of Creatures/loclm/Logs/
+```
+
+If you need help, zip the whole `Logs` folder and send it to the mod or loader developer.
+
+Useful files include:
+
+- `LOCLM.log`
+- `LOCLM_proxy.log`
+- `LOCLM_runtime.log`
+- `LOCLM_summary.txt`
+- `mod_status.json`
+- `security_report.json`
+- `mod_conflicts.json`
+
+Read more:
+
+- [[Logs and Diagnostics|Logs-and-Diagnostics]]
+- [[Troubleshooting]]
+
+## For Players
+
+Start here:
+
+- [[Installation]]
+- [[Installing Mods|Installing-Mods]]
+- [[Troubleshooting]]
+
+## For Mod Developers
+
+Start here:
+
+- [[Creating Mods|Creating-Mods]]
+- [[Mod Template|Mod-Template]]
+- [[Modinfo Reference|Modinfo-Reference]]
+
+The official mod template is included in the GitHub repository:
+
+```text
+https://github.com/ESTONlA/Lake-of-Creatures-Mod-Loader
+```
+
+## Credits
+Created and maintained by Estonia.
+Made by the community, for the community.
+
+LOCLM is based on / inspired by GS2ML by OmegaMetor
