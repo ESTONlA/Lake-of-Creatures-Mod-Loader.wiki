@@ -1,148 +1,130 @@
 # FAQ
-  Frequently asked questions for **LOCLM**, the Lake of Creatures Mod Loader.
 
-  ## What Is LOCLM?
-  LOCLM is an unofficial community mod loader for **Lake of Creatures**.
-  It lets players load mods from a dedicated folder without manually editing the original game files.
+## Is LOCLM official?
 
-  ## Is LOCLM Official?
-  No.
-  LOCLM is an unofficial community project and is not affiliated with the developers of Lake of Creatures.
+No. LOCLM is an unofficial community project.
 
-  ## Where Can I Download LOCLM?
-  GitHub releases:
-  ```text
-  https://github.com/ESTONlA/Lake-of-Creatures-Mod-Loader/releases
+## Does LOCLM edit my original data.win?
+
+No.
+
+LOCLM reads:
+
+```text
+data.win
 ```
 
-  ## Where Is The Discord?
-  Discord invite:
-  [Lake of Creatures](https://discord.com/invite/kQdXU3r2Dn)
+Then writes:
 
-  ## Where Is The Steam Page?
-  Steam page:
-  [Lake Of Creatures](https://store.steampowered.com/app/1808320/Lake_of_Creatures/)
-
-  ## Does LOCLM Replace data.win?
-  No.
-  LOCLM reads your original:
-```
-  data.win
+```text
+LOCLM_CACHE_data.win
 ```
 
-  Then creates a generated cache file:
-```
-  LOCLM_CACHE_data.win
-```
-  The game is launched using the cache file.
-  Your original data.win should stay untouched.
+The game is relaunched with the cache file.
 
-  ## Is LOCLM Safe To Uninstall?
-  Yes.
-  To uninstall LOCLM, delete:
-```
-  version.dll
-  loclm
-  LOCLM_CACHE_data.win
-```
-  Do not delete your original data.win.
+## Do I need .NET?
 
-  ## Why Is There A version.dll File?
-  LOCLM uses version.dll as a proxy loader.
-  When the game starts, Windows loads version.dll, which starts LOCLM before launching the game with the patched cache
-  file.
+If Windows asks for it, install:
 
-  ## Where Do Mods Go?
-  Mods go here:
-```
-  Lake of Creatures/loclm/mods/
-```
-  Each mod should be inside its own folder.
-
-  ## Can I Put Only The DLL In The Mods Folder?
-  Usually, no.
-  Most LOCLM mods should be installed as a folder:
-```
-  loclm/mods/ModName/ModName.dll
-```
-  Some mods also need assets, config files, or dependency DLLs.
-  Always copy the whole mod folder unless the mod author says otherwise.
-
-  ## Do I Need To Delete LOCLM_CACHE_data.win?
-  Sometimes.
-
-  Delete it when:
-  - You update LOCLM
-  - You add or remove mods
-  - You update a mod
-  - Something looks broken or outdated
-  LOCLM_CACHE_data.win is safe to delete.
-
-  ## Can Mods Conflict?
-  Yes.
-  Mods can conflict if they edit the same game code, object, script, or resource.
-  If the game crashes after adding mods, test with one mod at a time.
-
-  ## How Do I Change Mod Load Order?
-  Mod load order is controlled by priority in modinfo.json.
-  Lower numbers load earlier.
-  Example:
-```Json
-  {
-    "modName": "Example Mod",
-    "authors": ["Author"],
-    "description": "Example description.",
-    "priority": 100
-  }
+```text
+.NET Desktop Runtime 10.0 x64
 ```
 
-  ## Where Is The Mod Template?
-  The mod template is included in the GitHub repository:
+Players do not need the .NET SDK.
+
+## Does LOCLM support Linux or Steam Deck?
+
+Not officially right now.
+
+LOCLM is built for the Windows version of Lake of Creatures and uses a Windows `version.dll` proxy.
+
+## Where do I install LOCLM?
+
+Install it beside:
+
+```text
+LakeOfCreatures.exe
 ```
-  https://github.com/ESTONlA/Lake-of-Creatures-Mod-Loader
+
+Correct layout:
+
+```text
+LakeOfCreatures.exe
+version.dll
+loclm/
 ```
 
-  Look for:
-  mod_template/
+## Where do mods go?
 
-  ## Can I Make My Own Mods?
-  Yes.
-  Start with the official mod template:
-```
-  mod_template/
+Mods go here:
+
+```text
+loclm/mods/
 ```
 
-  Read the wiki pages:
-  - [Creating Mods](Creating-Mods)
+Each mod should have its own folder.
 
-  ## Does LOCLM Work On Linux Or Steam Deck?
-  LOCLM is currently made for Windows.
-  Linux/Steam Deck may work through Proton, but it is not officially supported yet.
+## Can I disable a mod without deleting it?
 
-  ## The Game Will Not Start. What Should I Do?
-  Try this first:
-  1. Delete LOCLM_CACHE_data.win.
-  2. Remove all mods from loclm/mods/.
-  3. Make sure version.dll is next to LakeOfCreatures.exe.
-  4. Make sure the loclm folder is also next to LakeOfCreatures.exe.
-  5. Launch the game again.
-  If it still fails, check the Troubleshooting page.
-  - [Troubleshooting](Troubleshooting)
+Yes.
 
-  ## How Do I Report A Bug?
-  When reporting a bug, include:
-  - What happened
-  - What you expected to happen
-  - A screenshot of the LOCLM console
-  - Your installed mods
-  - Your mod folder structure
-  - Any error message shown by the game or loader
+Move it to:
 
-  Discord:
+```text
+loclm/disabled_mods/
+```
 
-  [Lake of Creatures](https://discord.com/invite/kQdXU3r2Dn)
+Or set this in `modinfo.json`:
 
+```json
+{
+  "enabled": false
+}
+```
 
-  GitHub issues:
+Or create:
 
-  https://github.com/ESTONlA/Lake-of-Creatures-Mod-Loader/issues
+```text
+.disabled
+```
+
+inside the mod folder.
+
+## What should I send when reporting a bug?
+
+Zip this folder:
+
+```text
+loclm/Logs/
+```
+
+Do not send your whole game folder.
+
+## What if there is no LOCLM_proxy.log?
+
+That usually means the proxy DLL did not load.
+
+Check:
+
+- `version.dll` is beside `LakeOfCreatures.exe`.
+- The game was launched from the correct folder.
+- Antivirus did not block or delete `version.dll`.
+- The correct x64 release is installed.
+
+## Can mods conflict?
+
+Yes.
+
+Mods can conflict if they edit the same resources, scripts, button indexes, menu IDs, or global variables.
+
+Check:
+
+```text
+loclm/Logs/mod_conflicts.json
+```
+
+## Where can I ask for help?
+
+Use the community Discord or Steam page.
+Discord: https://discord.gg/YCByDd5KkV
+
